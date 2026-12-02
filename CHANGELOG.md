@@ -3,6 +3,12 @@
 All notable changes to Bezel Film are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The checks can be started by hand from the Actions tab.
+
 ## [1.2.0] - 2026-11-26
 
 A tidy-up from making real films with Bezel Film: captions that stay out of the picture, covers you can choose, renders that never hang silently, and better first drafts.
