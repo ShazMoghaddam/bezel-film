@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The checks can be started by hand from the Actions tab.
 
+### Security
+
+- SECURITY.md explains the high-severity tar alert that comes with the narration voice: why the risk is low (it only runs at install time on Linux x64, to read GPU files from Microsoft's own feed), how to avoid it completely with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`, and why it waits on an upstream fix. It also now says that installing on Linux x64 downloads those GPU files.
+
 ## [1.2.0] - 2026-11-26
 
 A tidy-up from making real films with Bezel Film: captions that stay out of the picture, covers you can choose, renders that never hang silently, and better first drafts.
