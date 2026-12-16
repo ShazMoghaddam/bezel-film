@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Security
 
+- The repo no longer installs tar 7, clearing the five open high-severity tar alerts. `package.json` now overrides `onnxruntime-node` (used by the narration voice) from 1.21.0 to 1.30.0, which doesn't use tar. Projects that install Bezel Film from npm can add the same override; SECURITY.md shows how.
 - SECURITY.md explains the high-severity tar alert that comes with the narration voice: why the risk is low (it only runs at install time on Linux x64, to read GPU files from Microsoft's own feed), how to avoid it completely with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`, and why it waits on an upstream fix. It also now says that installing on Linux x64 downloads those GPU files.
 
 ## [1.2.0] - 2026-11-26
