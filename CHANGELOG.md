@@ -5,14 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-16
+
+A security patch: the repo no longer installs tar 7, so its high-severity alerts are gone.
+
 ### Changed
 
 - The checks can be started by hand from the Actions tab.
+- Dependencies updated, including bezel-charts 1.16.2 and playwright-core 1.66.0.
 
 ### Security
 
-- The repo no longer installs tar 7, clearing the five open high-severity tar alerts. `package.json` now overrides `onnxruntime-node` (used by the narration voice) from 1.21.0 to 1.30.0, which doesn't use tar. Projects that install Bezel Film from npm can add the same override; SECURITY.md shows how.
-- SECURITY.md explains the high-severity tar alert that comes with the narration voice: why the risk is low (it only runs at install time on Linux x64, to read GPU files from Microsoft's own feed), how to avoid it completely with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`, and why it waits on an upstream fix. It also now says that installing on Linux x64 downloads those GPU files.
+- The repo no longer installs tar 7, clearing the five open high-severity tar alerts. `package.json` now overrides `onnxruntime-node` (used by the narration voice) from 1.21.0 to 1.30.0, which doesn't use tar. The voice sounds the same.
+- npm only applies overrides in the project you install in, so projects that install Bezel Film from npm still get tar 7 until `kokoro-js` moves to transformers 4. SECURITY.md shows how to add the same override, explains why the risk is low (tar only runs at install time on Linux x64, to read GPU files from Microsoft's own feed) and how to skip those files with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`.
 
 ## [1.2.0] - 2026-11-26
 
@@ -360,7 +365,8 @@ The first release: describe a film in one JSON file, and Bezel Film renders it t
 
 - CI checks on every push and pull request, including a render smoke test, plus Dependabot.
 
-[Unreleased]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ShazMoghaddam/bezel-film/compare/v0.9.0...v1.0.0

@@ -391,6 +391,7 @@ On Linux, the voice engine also tries to download large GPU files it doesn't nee
 - **v1.0.0 (released):** the last four styles: Neon, Dark keynote, Pixel game and Retro terminal. All twenty styles are in, and every example film works on phones, in feeds and on YouTube. From here on, film files and the scene kit follow semantic versioning
 - **v1.1.0 (released):** Chalkboard, a bonus style: a lesson worked out in chalk, with a felt eraser and a chalk sound
 - **v1.2.0 (released):** captions that stay out of the picture, covers you can choose, renders that never hang silently, and better first drafts
+- **v1.2.1 (released):** a security patch that clears the tar alerts from the narration voice
 
 ## Contributing
 
