@@ -21,16 +21,20 @@ Include what you found, how to reproduce it and what impact you think it has. Yo
 
 ### tar, through the narration voice (high, install time only)
 
-`npm audit` and Dependabot report high-severity advisories in **tar 7**, which comes with the narration voice: `kokoro-js` needs `@huggingface/transformers` 3.x, which pins `onnxruntime-node` 1.21.0, which depends on tar 7.
+Dependabot and `npm audit` have reported high-severity advisories in **tar 7**, which came with the narration voice: `kokoro-js` needs `@huggingface/transformers` 3.x, which pins `onnxruntime-node` 1.21.0, which depends on tar 7.
 
-**Why the risk is low.** Bezel Film never uses tar itself. `onnxruntime-node` uses it in its install script only, and only on Linux x64, to read optional NVIDIA GPU (CUDA) files that it downloads over HTTPS from Microsoft's own package feed. It lists the archive and copies out a few named files itself; it never uses tar's extract function, which most of the advisories are about. Taking advantage of it would need Microsoft's feed to serve a crafted archive.
+**This repo is fixed.** Since 1.2.1, `package.json` overrides `onnxruntime-node` to 1.30.0, which doesn't use tar at all (it uses adm-zip 0.6.1, which has no known advisories). The voice works the same, and `npm audit` is clean.
 
-**To avoid it completely**, skip the GPU download, which Bezel Film doesn't use: install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install bezel-film`. Then tar is never given anything to read.
+**If you install Bezel Film from npm, you may still see the alert.** npm only applies overrides in the project you run `npm install` in, not in the packages it installs. So until `kokoro-js` moves to transformers 4, your project will still get `onnxruntime-node` 1.21.0 and tar 7. To clear it, add the same override to your own `package.json` and run `npm install` again:
 
-**Why it isn't fixed yet.** The fixes we tested made things worse:
+```json
+"overrides": {
+  "onnxruntime-node": "1.30.0"
+}
+```
 
-- Forcing tar 8 breaks the install on every Linux x64 machine, because tar 8 changed the call the install script makes.
-- `onnxruntime-node` 1.22 to 1.30 drop tar but use adm-zip 0.5, which has high-severity advisories of its own.
-- `onnxruntime-node` 1.31 is clean, but it's ten versions newer than the transformers release the voice was built and tested with.
+**Why the risk is low anyway.** Bezel Film never uses tar itself. `onnxruntime-node` 1.21.0 uses it in its install script only, and only on Linux x64, to read optional NVIDIA GPU (CUDA) files that it downloads over HTTPS from Microsoft's own package feed. It lists the archive and copies out a few named files itself; it never uses tar's extract function, which most of the advisories are about. To avoid it completely, skip the GPU download, which Bezel Film doesn't use: `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install bezel-film`.
 
-The real fix is upstream: transformers 4.x already uses a fixed `onnxruntime-node`. When `kokoro-js` moves to transformers 4, Dependabot will bring the fix in, and this note will go.
+**Why not force tar 8?** tar 8 changed `tar.t()` so it no longer returns a stream, which breaks `onnxruntime-node` 1.21.0's install script on every Linux x64 machine.
+
+The full fix is upstream: when `kokoro-js` moves to transformers 4, Dependabot will bring it in for everyone, and this note will go.
