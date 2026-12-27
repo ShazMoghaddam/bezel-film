@@ -3,7 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { renderFilm, validateFilm } from "../src/index.js";
+import { launchBrowser } from "../src/render/browser.js";
 import { findFfmpeg } from "../src/render/ffmpeg.js";
+import { openFilmPage } from "../src/render/index.js";
+import { loadStyle } from "../src/render/style.js";
+import { buildTimeline } from "../src/render/timeline.js";
 
 /**
  * Renders a short film with every built-in scene type, and a custom scene with the kit's
@@ -43,10 +47,43 @@ const SCENE = `Bezel.scene((root, kit) => {
   return (t) => { plan.draw(t); dot.style.scale = String(kit.spring(t - 0.2)); };
 });`;
 
+/** A scene with a solid background must never cover the captions. Asks the browser what's on top where one shows. */
+async function checkCaptionsOnTop(folder: string): Promise<void> {
+  const solid = `Bezel.scene((root, kit) => { kit.el("div", { style: { position: "absolute", inset: "0", background: "#FAF5EA" } }, root); return () => {}; });`;
+  await writeFile(join(folder, "scenes", "solid.js"), solid);
+  const checked = validateFilm({
+    spec: 1,
+    title: "Captions",
+    style: "data-story",
+    voice: { engine: "none" },
+    scenes: [{ type: "custom", file: "scenes/solid.js", narration: "This caption has to show." }],
+  });
+  if (!checked.ok) throw new Error(checked.errors.join("\n"));
+  const timeline = buildTimeline(checked.film);
+  const line = timeline.scenes[0]!.lines[0]!;
+  const browser = await launchBrowser();
+  try {
+    const page = await openFilmPage(browser, checked.film, await loadStyle("data-story"), timeline, { baseDir: folder });
+    const onTop = await page.evaluate((t) => {
+      // Browser code: the page's own objects (this project's types are for Node).
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { __bezel, document } = globalThis as any;
+      __bezel.seek(t);
+      const box = __bezel.captionBox();
+      return Boolean(box && document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest(".caption"));
+    }, (line.start + line.end) / 2);
+    if (!onTop) throw new Error("A scene with a solid background covers the captions.");
+    console.log("✓ Captions show over a scene with a solid background");
+  } finally {
+    await browser.close();
+  }
+}
+
 const work = await mkdtemp(join(tmpdir(), "bezel-film-smoke-"));
 try {
   await mkdir(join(work, "scenes"));
   await writeFile(join(work, "scenes", "smoke.js"), SCENE);
+  await checkCaptionsOnTop(work);
   const output = join(work, "smoke.mp4");
   const done = await renderFilm(result.film, { output, baseDir: work, onWarning: (message) => console.log(`! ${message}`) });
   const probe = spawnSync(findFfmpeg(), ["-v", "error", "-i", output, "-map", "0:v:0", "-c", "copy", "-f", "null", "-"], { encoding: "utf8" });

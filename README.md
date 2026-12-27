@@ -392,6 +392,7 @@ On Linux, the voice engine also tries to download large GPU files it doesn't nee
 - **v1.1.0 (released):** Chalkboard, a bonus style: a lesson worked out in chalk, with a felt eraser and a chalk sound
 - **v1.2.0 (released):** captions that stay out of the picture, covers you can choose, renders that never hang silently, and better first drafts
 - **v1.2.1 (released):** a security patch that clears the tar alerts from the narration voice
+- **v1.2.2 (released):** captions that always show, even over scenes with a solid background
 
 ## Contributing
 

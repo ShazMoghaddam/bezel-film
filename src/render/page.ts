@@ -354,7 +354,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
    The backdrop is oversized because the runtime drifts it slowly. */
 .backdrop{position:absolute;inset:-20%;will-change:transform}
 .grain{position:absolute;inset:0;pointer-events:none}
-#stage{position:absolute;inset:0}
+/* Scenes stack above each other as they change. Isolated, they can never stack above the captions. */
+#stage{position:absolute;inset:0;isolation:isolate}
 .scene{position:absolute;inset:0;padding:var(--st) var(--sr) var(--sb) var(--sl);display:flex;align-items:center;justify-content:center;opacity:0;--c:var(--p0)}
 .center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*2.6);max-width:84%}
 .center.wide{width:100%;max-width:100%}

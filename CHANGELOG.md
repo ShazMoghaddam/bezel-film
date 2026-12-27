@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-27
+
+### Fixed
+
+- Captions and the progress bar now show over custom scenes with a solid background. Before, the scene covered them, and the checks didn't notice.
+
 ## [1.2.1] - 2026-12-16
 
 A security patch: the repo no longer installs tar 7, so its high-severity alerts are gone.
@@ -365,7 +371,8 @@ The first release: describe a film in one JSON file, and Bezel Film renders it t
 
 - CI checks on every push and pull request, including a render smoke test, plus Dependabot.
 
-[Unreleased]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ShazMoghaddam/bezel-film/compare/v1.0.0...v1.1.0
