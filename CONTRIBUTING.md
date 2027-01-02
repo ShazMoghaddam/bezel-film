@@ -86,6 +86,8 @@ Two things are generated, and CI fails if they're out of date:
 
 Commit the generated files along with your change.
 
+CI also runs `npm run fonts`, to catch a Fontsource update that breaks it. It only checks that the script works, so `fonts/` doesn't have to match the newest Fontsource files.
+
 ## Pull requests
 
 1. Branch from `main`.

@@ -38,6 +38,10 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Only maintainers run this script, so a Fontsource update could break it unnoticed.
+      # This checks that it still works, not that fonts/ is up to date. It rewrites fonts/, so it goes last.
+      - name: Font script still works
+        run: npm run fonts
 
   render:
     name: Render smoke test
